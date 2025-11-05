@@ -1,0 +1,260 @@
+/* 像素風字體 */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Kiro品牌樣式 */
+:root {
+  --kiro-purple: #874AF6;
+  --light-purple: #A78BFA;
+  --orange: #F59E0B;
+  --dark-gray: #1F2937;
+  --white: #FFFFFF;
+  --black: #000000;
+  
+  --font-family: 'Courier New', monospace; /* 一般字體 */
+  --pixel-font: 'Press Start 2P', 'Courier New', monospace; /* 像素風格字體 */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background: linear-gradient(135deg, var(--dark-gray) 0%, #374151 100%);
+  color: var(--white);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* 遊戲標題 */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: rgba(135, 74, 246, 0.1);
+  border-radius: 0; /* 移除圓角 */
+  border: 3px solid var(--kiro-purple);
+  box-shadow: inset 0 0 0 2px var(--white); /* 像素風格內邊框 */
+}
+
+.game-header h1 {
+  font-family: var(--pixel-font);
+  font-size: 1.8rem;
+  font-weight: normal; /* Press Start 2P 不需要 bold */
+  color: var(--kiro-purple);
+  text-shadow: 
+    2px 2px 0 var(--white),
+    4px 4px 0 var(--dark-gray);
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.score-display {
+  font-family: var(--pixel-font);
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--white);
+  background: var(--kiro-purple);
+  padding: 12px 24px;
+  border-radius: 0; /* 移除圓角 */
+  border: 2px solid var(--white);
+  box-shadow: 4px 4px 0 var(--dark-gray); /* 像素風格陰影 */
+  letter-spacing: 1px;
+}
+
+/* 遊戲容器 */
+.game-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Canvas樣式 - Pixel風格 */
+#gameCanvas {
+  border: 4px solid var(--kiro-purple);
+  border-radius: 0; /* 移除圓角，保持像素風格 */
+  background: var(--black);
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 6px var(--kiro-purple);
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated; /* 確保像素完美渲染 */
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  width: 952px; /* 固定寬度以容納計分版 */
+}
+
+/* 遊戲UI */
+.game-ui {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 0; /* 移除圓角 */
+  backdrop-filter: none; /* 移除模糊效果 */
+  border: 3px solid rgba(135, 74, 246, 0.8);
+  box-shadow: inset 0 0 0 2px var(--white);
+}
+
+.game-status {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--white);
+  text-align: center;
+  padding: 12px 24px;
+  background: var(--kiro-purple);
+  border-radius: 0; /* 移除圓角 */
+  border: 2px solid var(--white);
+  box-shadow: 4px 4px 0 var(--dark-gray);
+  min-width: 200px;
+  font-family: 'Courier New', monospace;
+  text-transform: uppercase;
+}
+
+.game-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* 按鈕樣式 - Pixel風格 */
+.btn {
+  padding: 12px 24px;
+  border: 3px solid var(--white);
+  border-radius: 0; /* 移除圓角 */
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: none; /* 移除平滑過渡，保持像素風格 */
+  text-transform: uppercase;
+  font-family: 'Courier New', monospace;
+  position: relative;
+}
+
+.btn-primary {
+  background: var(--kiro-purple);
+  color: var(--white);
+  box-shadow: 4px 4px 0 var(--dark-gray);
+}
+
+.btn-primary:hover {
+  background: var(--light-purple);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--dark-gray);
+}
+
+.btn-secondary {
+  background: var(--dark-gray);
+  color: var(--white);
+  border: 3px solid var(--white);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* 遊戲說明 */
+.game-footer {
+  margin-top: 20px;
+  text-align: center;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 響應式設計 */
+@media (max-width: 1000px) {
+  #app {
+    padding: 10px;
+  }
+  
+  .game-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .game-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .score-display {
+    font-size: 0.9rem;
+  }
+  
+  #gameCanvas {
+    width: 100%;
+    max-width: 95vw;
+  }
+  
+  .game-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .btn {
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+  }
+}
+
+/* 動畫效果 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.pulse {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}

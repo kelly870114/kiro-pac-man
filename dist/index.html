@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiro Pac-Man Game</title>
+  <script type="module" crossorigin src="/assets/index-B5iOUHQs.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D36Rrfnq.css">
+</head>
+<body>
+  <div id="app">
+    <header class="game-header">
+      <h1>KIRO PAC-MAN</h1>
+      <div class="score-display">
+        <span>SCORE: <span id="score">0</span></span>
+      </div>
+    </header>
+    
+    <main class="game-container">
+      <canvas id="gameCanvas" width="672" height="576"></canvas>
+      
+      <div class="game-ui">
+        <div class="game-status" id="gameStatus">READY TO PLAY</div>
+        <div class="game-controls">
+          <button id="startBtn" class="btn btn-primary">START GAME</button>
+          <button id="pauseBtn" class="btn btn-secondary">PAUSE</button>
+          <button id="resetBtn" class="btn btn-secondary">NEW GAME</button>
+          <button id="difficultyBtn" class="btn btn-secondary">DIFFICULTY: MEDIUM</button>
+        </div>
+      </div>
+    </main>
+    
+    <footer class="game-footer">
+      <p>USE ARROW KEYS TO MOVE, SPACEBAR TO PAUSE</p>
+    </footer>
+  </div>
+  
+</body>
+</html>

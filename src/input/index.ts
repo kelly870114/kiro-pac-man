@@ -1,0 +1,1 @@
+export { InputManager, getInputManager, destroyInputManager } from './InputManager';
