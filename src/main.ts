@@ -67,6 +67,14 @@ class GameApp {
     // NEW GAME button - returns to menu from any state
     resetBtn?.addEventListener('click', () => {
       console.log('🆕 New Game button clicked');
+      
+      // First check if name input is active and handle cancellation
+      const nameInputCancelled = this.gameEngine.handleNewGameDuringNameInput();
+      if (nameInputCancelled) {
+        console.log('🆕 Name input cancelled, not resetting game');
+        return; // Don't reset the game, just cancel the name input
+      }
+      
       const state = this.gameEngine.getGameState();
       console.log('🆕 Current state:', state);
       

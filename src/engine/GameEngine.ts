@@ -493,6 +493,13 @@ export class GameEngine implements IGameEngine {
   }
 
   /**
+   * Handle "New Game" button click during name input
+   */
+  public handleNewGameDuringNameInput(): boolean {
+    return this.uiSystem.handleNewGameDuringNameInput();
+  }
+
+  /**
    * Cycle through difficulty levels
    * Only allowed when game is not in progress
    */

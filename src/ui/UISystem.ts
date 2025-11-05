@@ -36,6 +36,7 @@ export class UISystem {
     
     this.initializeUI();
     this.setupLeaderboardCallbacks();
+    this.setupCanvasClickHandler();
     console.log('🎮 UI System initialized - using HTML buttons for controls');
   }
 
@@ -175,6 +176,39 @@ export class UISystem {
    */
   public isNameInputActive(): boolean {
     return this.leaderboardManager.isNameInputActive();
+  }
+
+  /**
+   * Setup canvas click handler for cancel button
+   */
+  private setupCanvasClickHandler(): void {
+    this.canvas.addEventListener('click', (event) => {
+      if (!this.leaderboardManager.isNameInputActive()) {
+        return;
+      }
+
+      const rect = this.canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      // Check if click is on cancel button
+      if (this.leaderboardUI.isClickOnCancelButton(x, y)) {
+        console.log('❌ Cancel button clicked - cancelling name input');
+        this.leaderboardManager.cancelNameInput();
+      }
+    });
+  }
+
+  /**
+   * Handle "New Game" button click during name input (cancel functionality)
+   */
+  public handleNewGameDuringNameInput(): boolean {
+    if (this.leaderboardManager.isNameInputActive()) {
+      console.log('🆕 New Game clicked during name input - cancelling name input');
+      this.leaderboardManager.cancelNameInput();
+      return true; // Indicate that we handled the name input cancellation
+    }
+    return false; // Name input was not active
   }
 }
 
