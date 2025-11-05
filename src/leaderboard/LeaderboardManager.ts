@@ -1,4 +1,4 @@
-import { GameState } from '@/types';
+
 
 export interface LeaderboardEntry {
   name: string;
@@ -52,7 +52,7 @@ export class LeaderboardManager {
   /**
    * Start name input process for a new high score
    */
-  public startNameInput(score: number, level: number, difficulty: string): void {
+  public startNameInput(score: number, _level: number, _difficulty: string): void {
     if (!this.qualifiesForLeaderboard(score)) {
       return;
     }
